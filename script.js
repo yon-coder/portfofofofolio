@@ -1,14 +1,5 @@
-/**
- * script.js — Portfólio Rafael Mastrocinque (yon-coder)
- * Módulos: ThemeManager | TypewriterEffect | ScrollReveal | NavBehavior | ContactForm
- */
-
 'use strict';
 
-/* ═══════════════════════════════════════════════════════════
-   1. THEME MANAGER
-   Persiste preferência no localStorage; fallback ao sistema.
-   ═══════════════════════════════════════════════════════════ */
 const ThemeManager = (() => {
   const STORAGE_KEY = 'rafael-portfolio-theme';
   const DARK  = 'dark';
@@ -37,11 +28,6 @@ const ThemeManager = (() => {
   return { init };
 })();
 
-
-/* ═══════════════════════════════════════════════════════════
-   2. TYPEWRITER EFFECT
-   Digita e apaga frases em loop com velocidades distintas.
-   ═══════════════════════════════════════════════════════════ */
 const TypewriterEffect = (() => {
   const PHRASES = [
     'Desenvolvedor Full Stack',
@@ -94,11 +80,6 @@ const TypewriterEffect = (() => {
   return { init };
 })();
 
-
-/* ═══════════════════════════════════════════════════════════
-   3. SCROLL REVEAL
-   Intersection Observer com stagger por ordem no pai.
-   ═══════════════════════════════════════════════════════════ */
 const ScrollReveal = (() => {
   const OPTIONS = {
     root: null,
@@ -110,7 +91,6 @@ const ScrollReveal = (() => {
     entries.forEach((entry) => {
       if (!entry.isIntersecting) return;
 
-      // Stagger baseado na posição entre irmãos .reveal
       const siblings = Array.from(
         entry.target.parentElement?.querySelectorAll('.reveal') ?? []
       );
@@ -124,7 +104,6 @@ const ScrollReveal = (() => {
   const init = () => {
     const targets = document.querySelectorAll('.reveal');
 
-    // Fallback para browsers sem suporte
     if (!('IntersectionObserver' in window)) {
       targets.forEach((el) => el.classList.add('visible'));
       return;
@@ -137,11 +116,6 @@ const ScrollReveal = (() => {
   return { init };
 })();
 
-
-/* ═══════════════════════════════════════════════════════════
-   4. NAV BEHAVIOR
-   Header glassmorphism ao scroll + menu mobile clip-path.
-   ═══════════════════════════════════════════════════════════ */
 const NavBehavior = (() => {
   const header  = document.getElementById('header');
   const burger  = document.getElementById('navBurger');
@@ -168,7 +142,7 @@ const NavBehavior = (() => {
 
   const init = () => {
     window.addEventListener('scroll', onScroll, { passive: true });
-    onScroll(); // estado inicial
+    onScroll();
 
     burger?.addEventListener('click', toggleMenu);
     links.forEach((l) => l.addEventListener('click', closeMenu));
@@ -177,13 +151,7 @@ const NavBehavior = (() => {
   return { init };
 })();
 
-
-/* ═══════════════════════════════════════════════════════════
-   5. CONTACT FORM
-   Validação em tempo real + simulação de envio assíncrono.
-   ═══════════════════════════════════════════════════════════ */
 const ContactForm = (() => {
-  /* Regras de validação por campo */
   const RULES = {
     name:    (v) => v.trim().length < 2
                     ? 'Por favor, informe seu nome completo.'
@@ -199,7 +167,6 @@ const ContactForm = (() => {
   const field = (id)  => document.getElementById(id);
   const error = (id)  => document.getElementById(`${id}Error`);
 
-  /* Valida um campo e exibe/limpa a mensagem de erro */
   const validateField = (id) => {
     const el  = field(id);
     const err = error(id);
@@ -211,11 +178,9 @@ const ContactForm = (() => {
     return !msg;
   };
 
-  /* Valida todos os campos e retorna true se tudo OK */
   const validateAll = () =>
     ['name', 'email', 'message'].map(validateField).every(Boolean);
 
-  /* Valida ao perder foco e limpa erro ao corrigir */
   const bindLiveValidation = () => {
     ['name', 'email', 'message'].forEach((id) => {
       field(id)?.addEventListener('blur', () => validateField(id));
@@ -225,7 +190,6 @@ const ContactForm = (() => {
     });
   };
 
-  /* Envia via mailto para andaime540@gmail.com */
   const sendEmail = (name, email, message) => {
     const subject = encodeURIComponent(`Contato do Portfólio — ${name}`);
     const body = encodeURIComponent(
@@ -284,10 +248,6 @@ const ContactForm = (() => {
   return { init };
 })();
 
-
-/* ═══════════════════════════════════════════════════════════
-   BOOTSTRAP — inicializa todos os módulos após o DOM carregar
-   ═══════════════════════════════════════════════════════════ */
 document.addEventListener('DOMContentLoaded', () => {
   ThemeManager.init();
   TypewriterEffect.init();

@@ -1,9 +1,52 @@
-/* ═══════════════════════════════════════════════════════════
-   PORTFÓLIO — Rafael Mastrocinque · yon-coder
-   Mobile-First · BEM · CSS Custom Properties · Sem frameworks
-   ═══════════════════════════════════════════════════════════ */
+:root,
+[data-theme="dark"] {
+  --c-bg:           #070710;
+  --c-bg-2:         #0c0c1a;
+  --c-bg-card:      rgba(12, 12, 28, 0.72);
+  --c-border:       rgba(100, 60, 255, 0.18);
+  --c-border-hover: rgba(100, 60, 255, 0.55);
+  --c-accent:       #7b5ef8;
+  --c-accent-2:     #00e5ff;
+  --c-accent-glow:  rgba(123, 94, 248, 0.32);
+  --c-accent-rgb:   123, 94, 248;
+  --c-text:         #eaeaf5;
+  --c-text-muted:   #8888b0;
+  --c-text-faint:   #40405a;
+  --font-mono: 'Space Mono', 'Courier New', monospace;
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --sp-xs:  0.5rem;
+  --sp-sm:  1rem;
+  --sp-md:  1.5rem;
+  --sp-lg:  2.5rem;
+  --sp-xl:  4rem;
+  --sp-2xl: 6rem;
+  --r-sm: 6px;
+  --r-md: 12px;
+  --r-lg: 20px;
+  --shadow-card: 0 4px 36px rgba(0, 0, 0, 0.55);
+  --shadow-glow: 0 0 48px var(--c-accent-glow);
+  --t-fast: 140ms ease;
+  --t-base: 270ms ease;
+  --t-slow: 480ms ease;
+}
 
-/* ─── 0. Reset & Base ─────────────────────────────────────── */
+[data-theme="light"] {
+  --c-bg:           #f2f1ff;
+  --c-bg-2:         #ffffff;
+  --c-bg-card:      rgba(255, 255, 255, 0.82);
+  --c-border:       rgba(100, 60, 255, 0.18);
+  --c-border-hover: rgba(100, 60, 255, 0.55);
+  --c-accent:       #5e3fde;
+  --c-accent-2:     #007ba8;
+  --c-accent-glow:  rgba(94, 63, 222, 0.14);
+  --c-accent-rgb:   94, 63, 222;
+  --c-text:         #14142b;
+  --c-text-muted:   #55558a;
+  --c-text-faint:   #ababcc;
+  --shadow-card: 0 4px 24px rgba(94, 63, 222, 0.1);
+  --shadow-glow: 0 0 40px var(--c-accent-glow);
+}
+
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
 html {
@@ -20,76 +63,6 @@ html {
   }
 }
 
-/* ─── 1. Tokens — Dark (padrão) ──────────────────────────── */
-:root,
-[data-theme="dark"] {
-  /* Cores base */
-  --c-bg:           #070710;
-  --c-bg-2:         #0c0c1a;
-  --c-bg-card:      rgba(12, 12, 28, 0.72);
-  --c-border:       rgba(100, 60, 255, 0.18);
-  --c-border-hover: rgba(100, 60, 255, 0.55);
-
-  /* Accent — roxo/violeta + ciano */
-  --c-accent:       #7b5ef8;
-  --c-accent-2:     #00e5ff;
-  --c-accent-glow:  rgba(123, 94, 248, 0.32);
-  --c-accent-rgb:   123, 94, 248;
-
-  /* Texto */
-  --c-text:         #eaeaf5;
-  --c-text-muted:   #8888b0;
-  --c-text-faint:   #40405a;
-
-  /* Tipografia */
-  --font-mono: 'Space Mono', 'Courier New', monospace;
-  --font-sans: 'Inter', system-ui, sans-serif;
-
-  /* Espaçamentos */
-  --sp-xs:  0.5rem;
-  --sp-sm:  1rem;
-  --sp-md:  1.5rem;
-  --sp-lg:  2.5rem;
-  --sp-xl:  4rem;
-  --sp-2xl: 6rem;
-
-  /* Bordas */
-  --r-sm: 6px;
-  --r-md: 12px;
-  --r-lg: 20px;
-
-  /* Sombras */
-  --shadow-card: 0 4px 36px rgba(0, 0, 0, 0.55);
-  --shadow-glow: 0 0 48px var(--c-accent-glow);
-
-  /* Transições */
-  --t-fast: 140ms ease;
-  --t-base: 270ms ease;
-  --t-slow: 480ms ease;
-}
-
-/* ─── 1b. Tema Light ─────────────────────────────────────── */
-[data-theme="light"] {
-  --c-bg:           #f2f1ff;
-  --c-bg-2:         #ffffff;
-  --c-bg-card:      rgba(255, 255, 255, 0.82);
-  --c-border:       rgba(100, 60, 255, 0.18);
-  --c-border-hover: rgba(100, 60, 255, 0.55);
-
-  --c-accent:       #5e3fde;
-  --c-accent-2:     #007ba8;
-  --c-accent-glow:  rgba(94, 63, 222, 0.14);
-  --c-accent-rgb:   94, 63, 222;
-
-  --c-text:         #14142b;
-  --c-text-muted:   #55558a;
-  --c-text-faint:   #ababcc;
-
-  --shadow-card: 0 4px 24px rgba(94, 63, 222, 0.1);
-  --shadow-glow: 0 0 40px var(--c-accent-glow);
-}
-
-/* ─── 2. Global ──────────────────────────────────────────── */
 body {
   font-family: var(--font-sans);
   background: var(--c-bg);
@@ -111,7 +84,6 @@ ul   { list-style: none; }
   padding-inline: var(--sp-md);
 }
 
-/* ─── 3. Scroll Reveal ───────────────────────────────────── */
 .reveal {
   opacity: 0;
   transform: translateY(26px);
@@ -122,7 +94,6 @@ ul   { list-style: none; }
   transform: none;
 }
 
-/* ─── 4. Botões ──────────────────────────────────────────── */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -177,7 +148,6 @@ ul   { list-style: none; }
 .btn--sm   { padding: 0.48em 1em; font-size: 0.76rem; }
 .btn--full { width: 100%; justify-content: center; }
 
-/* Loader spinner dentro do botão submit */
 .btn__loader {
   display: none;
   width: 14px;
@@ -191,7 +161,6 @@ ul   { list-style: none; }
 .btn.loading .btn__text   { opacity: 0; }
 .btn.loading .btn__loader { display: block; }
 
-/* ─── 5. Header / Nav ─────────────────────────────────────── */
 .header {
   position: fixed;
   inset-block-start: 0;
@@ -257,7 +226,6 @@ ul   { list-style: none; }
   gap: var(--sp-sm);
 }
 
-/* Botão de tema */
 .theme-toggle {
   width: 40px;
   height: 40px;
@@ -286,7 +254,6 @@ ul   { list-style: none; }
 [data-theme="light"] .theme-toggle__moon { opacity: 0; transform: scale(0.5); }
 [data-theme="light"] .theme-toggle__sun  { opacity: 1; transform: scale(1); }
 
-/* Burger mobile */
 .nav__burger {
   display: none;
   flex-direction: column;
@@ -311,7 +278,6 @@ ul   { list-style: none; }
 .nav__burger.open span:nth-child(2) { opacity: 0; }
 .nav__burger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
 
-/* ─── 6. Hero ─────────────────────────────────────────────── */
 .hero {
   min-height: 100dvh;
   display: flex;
@@ -323,7 +289,6 @@ ul   { list-style: none; }
   overflow: hidden;
 }
 
-/* Grid de fundo */
 .hero__bg-grid {
   position: absolute;
   inset: 0;
@@ -336,7 +301,6 @@ ul   { list-style: none; }
   pointer-events: none;
 }
 
-/* Glows ambientes */
 .hero__glow {
   position: absolute;
   width: 560px;
@@ -367,7 +331,6 @@ ul   { list-style: none; }
   width: 100%;
 }
 
-/* Eyebrow */
 .hero__eyebrow {
   font-family: var(--font-mono);
   font-size: 0.78rem;
@@ -389,7 +352,6 @@ ul   { list-style: none; }
   flex-shrink: 0;
 }
 
-/* Título principal */
 .hero__title {
   font-family: var(--font-mono);
   font-size: clamp(2.2rem, 6.5vw, 4.6rem);
@@ -407,7 +369,6 @@ ul   { list-style: none; }
 }
 .hero__name-br { display: none; }
 
-/* Typewriter */
 .hero__typewriter {
   font-family: var(--font-mono);
   font-size: clamp(0.95rem, 2.4vw, 1.3rem);
@@ -420,7 +381,6 @@ ul   { list-style: none; }
   animation: blink 1s step-end infinite;
 }
 
-/* Bio */
 .hero__bio {
   font-size: 1rem;
   color: var(--c-text-muted);
@@ -437,7 +397,6 @@ ul   { list-style: none; }
   margin-block-end: var(--sp-lg);
 }
 
-/* Ícones sociais */
 .hero__social { display: flex; gap: var(--sp-md); }
 
 .social-link {
@@ -463,7 +422,6 @@ ul   { list-style: none; }
   box-shadow: 0 6px 22px var(--c-accent-glow);
 }
 
-/* Scroll hint */
 .hero__scroll-hint {
   position: absolute;
   bottom: var(--sp-md);
@@ -487,7 +445,6 @@ ul   { list-style: none; }
   animation: scrollPulse 2.2s ease-in-out infinite;
 }
 
-/* ─── 7. Seções comuns ───────────────────────────────────── */
 .section { padding-block: var(--sp-2xl); }
 
 .section__header { margin-block-end: var(--sp-xl); }
@@ -521,7 +478,6 @@ ul   { list-style: none; }
   border-radius: 2px;
 }
 
-/* ─── 8. Sobre ───────────────────────────────────────────── */
 .about { background: var(--c-bg-2); }
 
 .about__grid {
@@ -575,7 +531,6 @@ ul   { list-style: none; }
   transform: translateY(-2px);
 }
 
-/* ─── 9. Projetos ────────────────────────────────────────── */
 .projects__grid {
   display: grid;
   gap: var(--sp-lg);
@@ -677,7 +632,6 @@ ul   { list-style: none; }
 
 .project-card__actions { display: flex; gap: var(--sp-xs); }
 
-/* ─── 10. Contato ────────────────────────────────────────── */
 .contact { background: var(--c-bg-2); }
 
 .contact__grid {
@@ -721,7 +675,6 @@ ul   { list-style: none; }
   flex-shrink: 0;
 }
 
-/* Formulário */
 .contact__form {
   display: flex;
   flex-direction: column;
@@ -788,7 +741,6 @@ ul   { list-style: none; }
   min-height: 1.4em;
 }
 
-/* ─── 11. Footer ─────────────────────────────────────────── */
 .footer {
   padding-block: var(--sp-lg);
   border-top: 1px solid var(--c-border);
@@ -820,7 +772,6 @@ ul   { list-style: none; }
 }
 .footer__nav a:hover { color: var(--c-accent); }
 
-/* ─── 12. Mobile Nav overlay ─────────────────────────────── */
 @media (max-width: 620px) {
   .nav__burger { display: flex; }
 
@@ -846,7 +797,6 @@ ul   { list-style: none; }
   .hero__name-br { display: block; }
 }
 
-/* ─── 13. Keyframes ──────────────────────────────────────── */
 @keyframes blink {
   0%, 100% { opacity: 1; }
   50%       { opacity: 0; }

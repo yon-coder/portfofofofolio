@@ -34,12 +34,12 @@ const TypewriterEffect = (() => {
     'Python Developer',
     'Aspirante a Cibersegurança',
     'Estudante ENIAC · 3º Técnico',
-    'Automação & Scripts',
+    '4º período em Ciência da Computação',
   ];
 
   const TYPE_SPEED   = 88;
   const DELETE_SPEED = 48;
-  const PAUSE_AFTER  = 1900;
+  const PAUSE_AFTER  = 2200;
   const PAUSE_BEFORE = 340;
 
   let phraseIdx = 0;
